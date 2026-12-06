@@ -1,71 +1,18 @@
 # AI Account & Customer Success Manager
 
-> Open-source, self-hosted AI customer success platform for account health scoring, product adoption drop alerts, QBR briefs, renewal risk flagging, and expansion opportunity surfacing.
+> Open-source, self-hosted AI customer success workbench for composite account health scoring, onboarding playbooks, QBR executive briefs, and HITL-gated renewal save offers.
 
-**Roadmap Stage:** Phase 3 — Engineering, Security, Customer & Operational Specialists · **Status:** Initialized Starter Scaffold
+**Roadmap Stage:** Phase 3 — Engineering, Security, Customer & Operational Specialists · **Status:** MVP Workbench Released (`v1.0.0`)
 
-## Planned Core Capabilities
+## Core Capabilities
 
-- **Account Health Scoring:** Weighted telemetry, support-sentiment, and executive-engagement rubrics with transparent score drivers.
-- **Adoption Drop & Churn Alerts:** Cohort usage anomaly detection, license-utilization tracking, and early renewal-risk escalation.
-- **QBR Brief Synthesis:** Automated quarterly business review decks and ROI summaries grounded in verified account metrics.
-- **Expansion & Playbook Orchestration:** Upsell and cross-sell trigger detection with HITL-approved customer outreach drafts.
-
-## Architecture & Engineering Standards
-
-- **Backend (`backend/`):** Python 3.12+, FastAPI, Pydantic v2, typed settings with production fail-fast validation, pure ASGI security-header middleware, and versioned `/api/v1/health` probes.
-- **Frontend (`frontend/`):** React 18, TypeScript, Vite, Tailwind CSS, and Vitest + Testing Library unit tests served behind unprivileged Nginx in production.
-- **Privacy & AI Guardrails:** Offline deterministic `mock` mode for CI/dev, local-first open-weights Ollama support, and cloud PII-redaction switches enabled by default.
-- **Containers & CI (`.github/workflows/ci.yml`):** Multi-stage Dockerfiles, PostgreSQL (`pgvector`) + Redis Compose topology, Ruff + Mypy + Pytest checks, TypeScript + Vitest + Vite build, `npm audit`, and Trivy filesystem scanning.
+- **Composite Account Health Scoring (`/api/v1/health-scores`):** Computes 0–100 health scores and churn-risk tiers (`healthy`, `watch`, `at_risk`) across product usage, support tickets, NPS, and renewal proximity.
+- **Onboarding & Adoption Playbooks (`/api/v1/adoption`):** Tracks activation milestones, blocker notes, and completion state across key customer accounts.
+- **QBR Executive Brief Generator (`/api/v1/qbr`):** Synthesizes ROI outcomes and expansion headroom into executive-ready QBR summaries.
+- **HITL Renewal & Save-Play Gate (`/api/v1/renewals`):** Enforces an explicit HTTP `409 Conflict` Human-in-the-Loop CSM/VP approval gate before dispatching commercial discount offers or save outreach.
+- **Cryptographic Audit Trail & PII Scrubbing (`/api/v1/audit`):** SHA-256 hash-chained audit ledger with chain verification plus stakeholder PII redaction (`redact_pii`) prior to cloud LLM calls.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the domain module plan.
-
-## Quickstart
-
-### Backend (Local Dev & Tests)
-
-```bash
-cd backend
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
-uvicorn app.main:app --reload --port 8000
-```
-
-Verify lint, types, and tests:
-
-```bash
-ruff check app tests
-mypy app
-pytest -v
-```
-
-### Frontend (Local Dev & Tests)
-
-```bash
-cd frontend
-npm ci
-npm run dev
-```
-
-Verify typecheck, unit tests, and production bundle:
-
-```bash
-npx tsc --noEmit
-npm run test
-npm run build
-```
-
-### Docker Compose
-
-```bash
-docker compose up --build
-```
-
-- Frontend UI: `http://localhost:3000`
-- Backend API & OpenAPI Docs: `http://localhost:8000/docs`
-
----
 
 ## License
 

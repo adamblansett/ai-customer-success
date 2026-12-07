@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     ollama_default_model: str = "qwen2.5:7b-instruct"
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
+    webhook_secret: str = ""
 
     auth_secret_key: str = _DEFAULT_DEV_SECRET
 

@@ -13,7 +13,7 @@ function createMockFetch() {
         status: 'ok',
         service: 'ai-customer-success',
         app_name: 'AI Account & Customer Success Manager',
-        version: '1.0.0',
+        version: '1.2.0',
         environment: 'test',
         llm_provider: 'mock',
       });

@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.audit import record_audit_event
 from app.core.database import get_db
+from app.core.telemetry import record_hitl_offer_event
 from app.health.models import CustomerAccount
 from app.renewals.models import RenewalOffer
 
@@ -208,6 +209,7 @@ async def ingest_telemetry_webhook(
         db.add(save_offer)
         await db.flush()
         triggered_id = save_offer.id
+        record_hitl_offer_event("triggered")
 
     await record_audit_event(
         db,

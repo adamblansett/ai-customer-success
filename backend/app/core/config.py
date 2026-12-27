@@ -36,6 +36,15 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-2.5-flash"
     webhook_secret: str = ""
 
+    redis_url: str = "redis://localhost:6379/0"
+    celery_broker_url: str = ""
+    celery_result_backend: str = ""
+    celery_task_always_eager: bool = False
+
+    rate_limit_enabled: bool = True
+    rate_limit_requests_per_minute: int = 120
+    worker_admin_roles: str = "admin,vp_cs,cs_ops"
+
     auth_secret_key: str = _DEFAULT_DEV_SECRET
 
     @property
@@ -45,6 +54,18 @@ class Settings(BaseSettings):
     @property
     def fallback_provider_list(self) -> list[str]:
         return [p.strip().lower() for p in self.llm_fallback_providers.split(",") if p.strip()]
+
+    @property
+    def resolved_celery_broker_url(self) -> str:
+        return self.celery_broker_url.strip() or self.redis_url
+
+    @property
+    def resolved_celery_result_backend(self) -> str:
+        return self.celery_result_backend.strip() or self.redis_url
+
+    @property
+    def worker_admin_role_set(self) -> set[str]:
+        return {r.strip().lower() for r in self.worker_admin_roles.split(",") if r.strip()}
 
 
 @lru_cache(maxsize=1)

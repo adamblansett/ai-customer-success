@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.audit import record_audit_event
 from app.core.database import get_db
+from app.core.telemetry import record_hitl_offer_event
 from app.renewals.models import RenewalOffer
 
 router = APIRouter(prefix="/renewals", tags=["renewals"])
@@ -69,6 +70,7 @@ async def approve_offer(
     )
     await db.commit()
     await db.refresh(offer)
+    record_hitl_offer_event("approved")
     return RenewalOfferOut.model_validate(offer)
 
 
@@ -81,6 +83,7 @@ async def send_offer(offer_id: str, db: AsyncSession = Depends(get_db)) -> Renew
     if offer is None:
         raise HTTPException(status_code=404, detail="Renewal offer not found")
     if offer.status != "approved" or not offer.approved_by:
+        record_hitl_offer_event("blocked_409")
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail=(
@@ -101,4 +104,5 @@ async def send_offer(offer_id: str, db: AsyncSession = Depends(get_db)) -> Renew
     )
     await db.commit()
     await db.refresh(offer)
+    record_hitl_offer_event("sent")
     return RenewalOfferOut.model_validate(offer)
